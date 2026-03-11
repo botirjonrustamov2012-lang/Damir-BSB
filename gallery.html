@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galereya | Zamonaviy O'yinlar</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 40px;
+            padding: 50px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            border: 2px solid rgba(0, 245, 255, 0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff00ff; 
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px; 
+            object-fit: cover;
+            border-bottom: 2px solid rgba(0, 245, 255, 0.2);
+        }
+
+        .info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info h4 {
+            margin: 0 0 10px 0;
+            color: #00f5ff; 
+            font-size: 24px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 245, 255, 0.6);
+            transition: 0.3s;
+        }
+
+        .info p {
+            font-size: 16px;
+            color: #ffffff;
+            opacity: 0.8;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        .gallery-item:hover .info h4 {
+            color: #ff00ff; 
+            text-shadow: 0 0 15px rgba(255, 0, 255, 0.8);
+        }
+
+        @media (max-width: 800px) {
+            .gallery {
+                grid-template-columns: 1fr; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>O'yinlar Galereyasi</h1>
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="about.html">O'yinlar</a>
+        <a href="gallery.html">Galereya</a>
+        <a href="contact.html">Bog'lanish</a>
+    </nav>
+</header>
+
+<main>
+    <section class="gallery">
+        <div class="gallery-item">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg" alt="Apex">
+            <div class="info">
+                <h4>Apex Legends</h4>
+                <p>Ushbu o'yin tezkor harakatlar va turli qahramonlarning o'ziga xos qobiliyatlari bilan kiber-sport dunyosida ajralib turadi.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="CS2">
+            <div class="info">
+                <h4>Counter-Strike 2</h4>
+                <p>Dunyoning eng mashhur taktik shooter o'yini. Strategiya, jamoaviy ish va aniq nishon g'alabaning asosiy kalitidir.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg" alt="PUBG">
+            <div class="info">
+                <h4>PUBG: Battlegrounds</h4>
+                <p>Omon qolish janridagi afsonaviy o'yin. 100 kishi orasida eng oxirgi tirik qolgan jangchi bo'lish uchun kurashasiz.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/440/header.jpg" alt="TF2">
+            <div class="info">
+                <h4>Team Fortress 2</h4>
+                <p>Rang-barang grafikasi va turli xil o'yin qahramonlari bilan mashhur bo'lgan jamoaviy ko'p foydalanuvchili o'yin.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg" alt="Dota 2">
+            <div class="info">
+                <h4>Dota 2</h4>
+                <p>Strategik MOBA o'yini bo'lib, unda siz o'z jamoangiz bilan dushman taxtini (Ancient) yo'q qilishingiz kerak.</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1240440/header.jpg" alt="Halo">
+            <div class="info">
+                <h4>Halo Infinite</h4>
+                <p>Kosmik janglar va Master Chief-ning hayajonli sarguzashtlari haqidagi afsonaviy fantastik o'yin.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>Zamonaviy O'yinlar Loyihasi | 2026</p>
+</footer>
+
+</body>
+</html>

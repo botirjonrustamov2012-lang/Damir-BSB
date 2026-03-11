@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamonaviy O'yinlar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>🎮 Zamonaviy Mashhur O'yinlar</h1>
+    <nav>
+        <a href="index.html">Bosh sahifa</a>
+        <a href="about.html">O'yinlar</a>
+        <a href="gallery.html">Galereya</a>
+        <a href="contact.html">Bog'lanish</a>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <h2>Gaming Dunyosiga Xush Kelibsiz</h2>
+        <p>O'yin ustiga bosing va u haqida to'liq ma'lumot oling.</p>
+    </section>
+
+    <section class="games">
+        <div class="card">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg" alt="Fortnite">
+            <h3>PUBG: Battlegrounds</h3>
+            <p>PUBG — bu nafaqat o'yin, balki ulkan virtual dunyo. Unda siz qurish mahoratingizni ishga solib, omon qolish uchun kurashasiz.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg" alt="CS2">
+            <h3>CS2</h3>
+            <p>Counter-Strike 2 — bu taktik mahorat va jamoaviy ishni talab qiluvchi dunyodagi eng mashhur shooter o'yinining davomidir.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg" alt="Apex Legends">
+            <h3>Apex</h3>
+            <p>Apex Legends — tezkor harakatlar va turli xil qahramonlarning maxsus qobiliyatlariga asoslangan Battle Royale o'yini.</p>
+        </div>
+    </section>
+
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <hr style="border: 1px solid #00f5ff; margin: 10px 0;">
+            <p id="modalDesc"></p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>Zamonaviy O'yinlar Loyihasi | 2026</p>
+</footer>
+
+<script>
+    const gameInfo = {
+        "PUBG: Battlegrounds": "Fortnite — Pubg studios tomonidan yaratilgan. Unda qurish va jang qilish uyg'unlashgan. O'yinda har bir mavsumda yangi xarita va qahramonlar qo'shiladi. Dunyodagi eng ko'p o'ynaladigan va eng katta kiber-turnirlarga ega o'yinlardan biri.",
+        "CS2": "Counter-Strike 2 (CS2) — Valve korporatsiyasining eng mashhur taktik shooter o'yini. Yangi Source 2 dvigatelida yaratilgan bo'lib, tutun fizikasi va grafikalar sezilarli darajada yaxshilangan. Bu o'yinda har bir soniya g'alaba uchun muhim.",
+        "Apex": "Apex Legends — Respawn Entertainment tomonidan ishlab chiqilgan. Unda har bir 'Afsona' (Legend) o'ziga xos taktik va strategik qobiliyatga ega. Tezkor o'yin jarayoni va jamoaviy kombinatsiyalar uni boshqa o'yinlardan ajratib turadi."
+    };
+
+    const modal = document.getElementById("gameModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const closeBtn = document.querySelector(".close-btn");
+
+    document.querySelectorAll('.card').forEach(card => {
+        card.onclick = function() {
+            const title = this.querySelector('h3').innerText;
+            modalTitle.innerText = title;
+            modalDesc.innerText = gameInfo[title];
+            modal.style.display = "block";
+        }
+    });
+
+    closeBtn.onclick = () => modal.style.display = "none";
+    window.onclick = (event) => {
+        if (event.target == modal) modal.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
