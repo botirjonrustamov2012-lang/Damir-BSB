@@ -6,6 +6,7 @@
     <title>Bog'lanish va Baholash</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        /* Reyting bo'limi stili */
         .rating-section {
             background: rgba(255, 255, 255, 0.05);
             padding: 30px;
@@ -39,6 +40,37 @@
             color: #00f5ff;
         }
 
+        /* Steam havolasi stili */
+        .steam-box {
+            text-align: center;
+            margin: 40px auto;
+            padding: 20px;
+            max-width: 500px;
+            background: rgba(23, 26, 33, 0.8);
+            border: 1px dashed #00f5ff;
+            border-radius: 12px;
+        }
+
+        .steam-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 30px;
+            background-color: #1b2838;
+            color: #ffffff;
+            text-decoration: none;
+            border: 2px solid #66c0f4;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.4s;
+        }
+
+        .steam-link:hover {
+            background-color: #66c0f4;
+            color: #000;
+            box-shadow: 0 0 20px #66c0f4;
+            transform: scale(1.05);
+        }
+
         #ratingMessage {
             font-size: 14px;
             color: #00ff88;
@@ -60,7 +92,8 @@
 </header>
 
 <main>
-    <form>
+    <form>s
+        <h3 style="text-align: center;">Xabar qoldiring</h3>
         <input type="text" placeholder="Ismingiz" required>
         <input type="email" placeholder="Email" required>
         <textarea placeholder="Xabaringiz" required></textarea>
@@ -68,7 +101,7 @@
     </form>
 
     <section class="rating-section">
-        <h3>O'zingizning baxongizni qoldiring</h3>
+        <h3>Loyiha haqida fikringiz (1-5)</h3>
         <div class="stars" id="starContainer">
             <span class="star" data-value="1">★</span>
             <span class="star" data-value="2">★</span>
@@ -80,6 +113,14 @@
             O'rtacha ball: <span id="avgDisplay">0.0</span> / 5
         </div>
         <p id="ratingMessage">Rahmat! Bahongiz qabul qilindi.</p>
+    </section>
+
+    
+    <section class="steam-box">
+        <p>Ushbu o'yinlarni rasmiy ravishda sotib olish va yuklab olish uchun quyidagi saytga o'ting:</p>
+        <a href="https://store.steampowered.com/" target="_blank" class="steam-link">
+            🎮 Steam rasmiy do'koni
+        </a>
     </section>
 </main>
 
@@ -99,6 +140,7 @@
             resetStars();
             highlightStars(this.dataset.value);
         });
+
         star.addEventListener('click', function() {
             const value = parseInt(this.dataset.value);
             totalScore += value;
